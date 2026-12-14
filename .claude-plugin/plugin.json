@@ -1,10 +1,20 @@
 {
   "name": "tacostack",
   "version": "0.1.0",
-  "description": "Efrain Carcamo's agent skills. no-cap: audit PRs, plans and ops docs against the code for weak claims, logical leaps and missing steps.",
-  "author": { "name": "Efrain Carcamo", "url": "https://github.com/efraincarcamo" },
+  "description": "A stack of agent skills for rigorous engineering, served fresh. One plugin, every skill.",
+  "author": {
+    "name": "Efrain Carcamo",
+    "url": "https://github.com/efraincarcamo"
+  },
   "repository": "https://github.com/efraincarcamo/tacostack",
   "license": "MIT",
-  "keywords": ["skills", "code-review", "pr-review", "audit"],
-  "skills": ["./skills/no-cap"]
+  "keywords": [
+    "skills",
+    "engineering",
+    "code-review",
+    "planning"
+  ],
+  "skills": [
+    "./skills/no-cap"
+  ]
 }
