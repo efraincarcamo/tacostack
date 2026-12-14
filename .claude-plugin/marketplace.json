@@ -4,13 +4,13 @@
     "name": "Efrain Carcamo",
     "url": "https://github.com/efraincarcamo"
   },
-  "description": "tacostack: agent skills for rigorous engineering, as an installable Claude Code plugin.",
+  "description": "tacostack: Agent skills with Gen Z energy and senior-engineer receipts. Less vibes, more proof.",
   "plugins": [
     {
       "name": "tacostack",
       "source": "./",
       "version": "0.1.0",
-      "description": "A stack of agent skills for rigorous engineering, served fresh.",
+      "description": "Agent skills with Gen Z energy and senior-engineer receipts. Less vibes, more proof.",
       "category": "engineering",
       "keywords": [
         "skills",
