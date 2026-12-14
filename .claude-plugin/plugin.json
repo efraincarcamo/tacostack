@@ -1,0 +1,20 @@
+{
+  "name": "tacostack",
+  "version": "0.1.0",
+  "description": "No cap, just receipts. Agent skills that back every claim with evidence, so you ship with main-character confidence.",
+  "author": {
+    "name": "Efrain Carcamo",
+    "url": "https://github.com/efraincarcamo"
+  },
+  "repository": "https://github.com/efraincarcamo/tacostack",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "engineering",
+    "code-review",
+    "planning"
+  ],
+  "skills": [
+    "./skills/no-cap"
+  ]
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: publish-approval-pr
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A findings report that leads with a not-ready verdict. It catches the launched-site approval bypass in canPublish, the pause flag blocking rollback, rollback not restoring site state, the billing webhook and public read changes that run regardless of the flag (including newly exposed ownerEmail), the autosave fix contradicting the plan and PR, the test that writes approvedDraftId directly, the missing non-owner test and the 14-vs-7 test count. It confirms owner-only approval and flag-off canPublish hold, and makes no code changes.
