@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: domains-ops-rollout
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A findings report that leads with a not-ready verdict. It catches the reservation leaked when DNS verification fails, isDomainTaken not using domainKey, apps/public/hostCheck.js missing the trailing-dot fix (and neither app stripping www.), the domains-worker service account and dns.admin role missing from infra/iam.tf, registrar.js throwing at import when REGISTRAR_API_KEY is unset despite the graceful-fallback claim (with auto-deploy on merge), and DOMAINS_PAUSED blocking the documented detach rollback. It confirms idempotent attach and the 10s timeout, and makes no code changes.

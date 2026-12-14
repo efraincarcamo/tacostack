@@ -1,0 +1,15 @@
+{
+  "name": "tacostack",
+  "owner": { "name": "Efrain Carcamo", "url": "https://github.com/efraincarcamo" },
+  "description": "Efrain Carcamo's agent skills, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "tacostack",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Agent skills for checking engineering work: no-cap audits PRs and plans against the code.",
+      "category": "engineering",
+      "keywords": ["code-review", "pr-review", "audit"]
+    }
+  ]
+}

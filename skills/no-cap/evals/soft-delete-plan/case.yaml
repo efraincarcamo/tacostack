@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: soft-delete-plan
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  An audit of an unbuilt plan against the current code on main. It says the plan is not ready to build as written and shows that its "how it works today" section is wrong: billing and the admin export query customers directly (bypassing getCustomer), the email unique index is not partial so a deleted email can't re-register, purgeSessions only removes expired sessions so a deleted customer stays logged in for up to 30 days, and no test covers getCustomer. It flags that step 1 deploys code reading deleted_at before step 2 adds the column. It confirms the true premise (orders reference customers with ON DELETE RESTRICT). It changes no code and offers to revise the plan.

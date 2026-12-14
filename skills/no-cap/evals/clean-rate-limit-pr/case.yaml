@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-rate-limit-pr
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A short report that says the PR is essentially ready. It confirms the main claims (10/min per IP, 429 with Retry-After in seconds, only /api/login affected, flag default off, 9 tests pass) and flags the IPv6 testing claim as unsupported. It may note minor risks such as unbounded per-IP map growth or per-instance state, but does not present any high-severity bug, and makes no code changes.
