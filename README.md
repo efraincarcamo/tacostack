@@ -2,40 +2,52 @@
 
 **No cap, just receipts.** Agent skills that back every claim with evidence, so you ship with main-character confidence.
 
-Your agent is great at sounding sure. These skills make it prove it: read the code, run the tests, check the history, then tell you straight up whether the work holds. Each skill is a folder with a `SKILL.md`, so it works with Claude Code, Codex, Copilot and any agent that reads the [Agent Skills](https://agentskills.io) format.
+These are the skills I use to keep coding agents honest. They're small, they work with any model, and every one ships with evals so you can see that it does what it says. Take what you need and make them your own.
 
-## Get the stack
+## Installation
 
-**Claude Code: one plugin, every skill, updates itself.**
+<details>
+<summary><strong>Claude Code</strong> (updates itself)</summary>
 
 ```bash
 claude plugin marketplace add efraincarcamo/tacostack
 claude plugin install tacostack@tacostack
 ```
 
-**Any other agent: editable copies via [skills.sh](https://skills.sh).**
+</details>
+
+<details>
+<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills add efraincarcamo/tacostack
+npx skills@latest add efraincarcamo/tacostack
 ```
 
-Pick one per agent. Installing both gives you every skill twice, and nobody wants a double order.
+To update, run `npx skills@latest update`.
 
-## On the menu
+</details>
 
-| Skill | What it does | Say something like |
-|---|---|---|
-| [no-cap](skills/no-cap/SKILL.md) | Fact-checks a PR, plan, spec or ops doc against the code, tests, CI and git history, including plans nobody has built yet. Calls out weak claims, logical leaps and missing steps, and leads with a plain verdict: ready, ready with caveats, or not ready. | "is this PR cap?", "poke holes in my plan before I build it" |
+Pick one per agent. Installing both gives you every skill twice.
 
-## How we keep it real
+## Why These Skills Exist
 
-- **Receipts over vibes.** A finding needs a file, a line and a concrete way it breaks. Anything less is an open question, not a bug.
-- **Read-only until you say so.** Skills report first and only change code after you approve.
-- **Tested, not just written.** Every skill ships an `evals/` folder: realistic repos with planted problems, plus grader assertions, in the layout `claude plugin eval` reads.
+### #1: The Agent Says It's Done. It Isn't.
 
-## Contributing
+> "The first principle is that you must not fool yourself — and you are the easiest person to fool."
+>
+> Richard Feynman, _Cargo Cult Science_
 
-Got a skill that keeps it real? Open a PR with a folder under `skills/`, add it to `.claude-plugin/plugin.json` and the table above, and include at least one eval case.
+**The Problem**: Agents write confident summaries. The PR says "14 tests pass" and there are 7. The plan says "fully dormant behind a flag" and one change ships the owner's email on every public page. The write-up reads great, so nobody checks it against the code.
+
+Plans have the same problem before a line is written. "All reads go through `getCustomer()`" sounds right until you grep and find two queries that don't.
+
+**The Fix**: [`no-cap`](./skills/no-cap/SKILL.md). Point it at a PR, a plan, a spec or a rollout doc. It lists every claim, checks each one against the code, tests, CI and git history, and opens with a verdict: ready, ready with caveats, or not ready. Every finding comes with a file, a line and the state that breaks it. It doesn't touch your code unless you ask.
+
+Say "is this PR cap?" or "poke holes in my plan before I build it".
+
+## Evals
+
+Each skill has an `evals/` folder: small git repos with problems planted in them, plus the assertions a good run should pass. They use the layout `claude plugin eval` reads, so you can rerun them after you change a skill.
 
 ## License
 
