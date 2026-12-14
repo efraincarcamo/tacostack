@@ -1,15 +1,14 @@
 {
-  "name": "tacostack",
+  "name": "efraincarcamo",
   "owner": {
     "name": "Efrain Carcamo",
     "url": "https://github.com/efraincarcamo"
   },
-  "description": "tacostack: No cap, just receipts. Agent skills that back every claim with evidence, so you ship with main-character confidence.",
+  "description": "Efrain Carcamo's agent skills. tacostack: no cap, just receipts. Skills that back every claim with evidence, so you ship with main-character confidence.",
   "plugins": [
     {
       "name": "tacostack",
       "source": "./",
-      "version": "0.1.0",
       "description": "No cap, just receipts. Agent skills that back every claim with evidence, so you ship with main-character confidence.",
       "category": "engineering",
       "keywords": [

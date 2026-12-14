@@ -11,10 +11,10 @@ These are the skills I use to keep coding agents honest. They're small, they wor
 
 ```bash
 claude plugin marketplace add efraincarcamo/tacostack
-claude plugin install tacostack@tacostack
+claude plugin install tacostack@efraincarcamo
 ```
 
-Claude Code leaves auto-update off for third-party marketplaces. To turn it on, run `/plugin`, open **Marketplaces**, select `tacostack` and choose **Enable auto-update**. To update once by hand, run `claude plugin update tacostack@tacostack`.
+Claude Code leaves auto-update off for third-party marketplaces. To turn it on, run `/plugin`, open **Marketplaces**, select `efraincarcamo` and choose **Enable auto-update**. To update once by hand, run `claude plugin update tacostack@efraincarcamo`.
 
 </details>
 
@@ -30,6 +30,15 @@ To update, run `npx skills@latest update`.
 </details>
 
 Pick one per agent. Installing both gives you every skill twice.
+
+If you added this marketplace before 0.2.0, it was named `tacostack`. Switch to the new name:
+
+```bash
+claude plugin uninstall tacostack@tacostack
+claude plugin marketplace remove tacostack
+claude plugin marketplace add efraincarcamo/tacostack
+claude plugin install tacostack@efraincarcamo
+```
 
 ## Why These Skills Exist
 
