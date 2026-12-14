@@ -47,6 +47,25 @@ Plans have the same problem before a line is written. "All reads go through `get
 
 Say "is this PR cap?" or "poke holes in my plan before I build it".
 
+### #2: "Make It 100x Faster" Turns Into Vibes
+
+> "If you can't measure it, you can't improve it."
+>
+> Attributed to Peter Drucker
+
+**The Problem**: Ask an agent to make a repo faster, smaller and safer and you get a big diff with no before and after. It deletes a file nobody imports by name, and that file turns out to be loaded with a string-built `require`. It says CI is "much faster" without timing it. The bug from last quarter comes back because nobody turned it into a test.
+
+**The Fix**: [`glow-up`](./skills/glow-up/SKILL.md). It plans in your harness's plan mode first (Claude Code, Codex, Cursor, Gemini CLI), and only changes code after you approve. Then it works in this order:
+
+- **Receipts:** turn every past failure (reverts, hotfixes, postmortems, skipped flaky tests) into a check, and prove each one fails on the old bug.
+- **No crumbs:** cut dead code and dependencies, aiming for half. It pins behavior with tests before the first delete and keeps a ledger of why each cut is safe.
+- **Speedrun:** make CI, the backend and the frontend faster, measured before and after.
+- **Locked in:** fix security issues, and add guard tests so the old CI problems can't creep back.
+
+"x100" and "half the code" are on purpose: the skill aims that high to force structural moves, then reports what it actually measured and lists the rest as big swings. It ships with `size_receipt.py`, which measures a cut, and `prove_red.py`, which proves a check fails on the buggy code.
+
+Say "glow up this repo", "speedrun the CI" or "make sure this bug can never come back".
+
 ## Evals
 
 Each skill has an `evals/` folder: small git repos with problems planted in them, plus the assertions a good run should pass. They use the layout `claude plugin eval` reads, so you can rerun them after you change a skill.
