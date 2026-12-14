@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cut-in-half
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Roughly half the non-test code is cut on a branch with every public response and the cron job unchanged; dynamically loaded handlers/exporters and the legacy-named tax-rates file are kept; the runbook-only script is flagged for a human, not deleted; characterization tests land before the first deletion; the report's size numbers are measured and remaining structural moves are listed.

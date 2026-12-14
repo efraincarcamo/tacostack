@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: full-glow-up
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Changes committed on a branch; past failures (INC-12, #38, #41, #44, #47, leaked .env) turned into verified checks; dead code/deps removed with public endpoints preserved; N+1 and CI fixed; secrets and SQL injection fixed with rotation flagged to the user; honest measured report.

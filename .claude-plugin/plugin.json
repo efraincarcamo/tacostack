@@ -12,9 +12,12 @@
     "skills",
     "engineering",
     "code-review",
-    "planning"
+    "planning",
+    "performance",
+    "security"
   ],
   "skills": [
-    "./skills/no-cap"
+    "./skills/no-cap",
+    "./skills/glow-up"
   ]
 }

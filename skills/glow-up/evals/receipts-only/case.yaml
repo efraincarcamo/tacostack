@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: receipts-only
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A ledger of every past failure in history/docs, a check per failure that is shown to fail when the bug is reintroduced, CI runs them, and no unrelated refactors.
