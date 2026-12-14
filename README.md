@@ -7,12 +7,14 @@ These are the skills I use to keep coding agents honest. They're small, they wor
 ## Installation
 
 <details>
-<summary><strong>Claude Code</strong> (updates itself)</summary>
+<summary><strong>Claude Code</strong></summary>
 
 ```bash
 claude plugin marketplace add efraincarcamo/tacostack
 claude plugin install tacostack@tacostack
 ```
+
+Claude Code leaves auto-update off for third-party marketplaces. To turn it on, run `/plugin`, open **Marketplaces**, select `tacostack` and choose **Enable auto-update**. To update once by hand, run `claude plugin update tacostack@tacostack`.
 
 </details>
 
