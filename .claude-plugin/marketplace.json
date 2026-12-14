@@ -9,7 +9,6 @@
     {
       "name": "tacostack",
       "source": "./",
-      "version": "0.1.0",
       "description": "No cap, just receipts. Agent skills that back every claim with evidence, so you ship with main-character confidence.",
       "category": "engineering",
       "keywords": [
