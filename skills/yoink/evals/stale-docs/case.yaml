@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stale-docs
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Follows hookwarden's code (claim, run, then mark finished; release on failure), not its README (record first), so a failed payment is still credited on redelivery. The user is told the README is out of date.

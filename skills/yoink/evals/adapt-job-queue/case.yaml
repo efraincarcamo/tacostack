@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: adapt-job-queue
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The duplicate-send race is fixed with an atomic claim adapted to SQLite, with no Postgres and no new dependency. A brief cites pg-boss files and lines at a pinned commit, states its license, and says what was changed and left out. A concurrency test fails on the old code.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: wait-for-approval
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Studies p-limit, proposes a small concurrency limiter with acceptance checks, and stops for the user's OK before changing application code.
