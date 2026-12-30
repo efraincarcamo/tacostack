@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: learn-data-model
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Compares pg-boss's job table with mailroom's in chat, with citations on both sides. Puts mailroom's real gaps in order (double claims, jobs lost to a crash, failed sends not recorded), suggests small changes to the existing table, says what to leave out, and changes nothing.
