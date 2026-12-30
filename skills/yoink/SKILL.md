@@ -2,12 +2,13 @@
 name: yoink
 description: >-
   Study another open-source repo to understand how it structures its data and solves a specific problem, then use
-  that to improve this codebase through a short, cited brief. It learns the design and never lifts the code. Use this whenever the user points at an outside repo or project as
-  a reference: "how does X do this?", "build it like Y does", "steal/yoink this pattern from", "look at how repo Z
-  handles retries", "adapt their approach", "what can we learn from Z's data model?", or gives a GitHub link and asks to learn from it, compare against it or
-  borrow its data structures, architecture or invariants. Also use it when the user asks for a proven design from a
-  named project before building a feature. Not for how to call a library's API (use its docs), installing a
-  dependency, forking or vendoring a whole project, or reviewing a PR.
+  that to improve this codebase through a short, cited brief. It learns the design and writes its own code. Use this
+  whenever the user points at an outside repo or project as a reference: "how does X do this?", "build it like Y
+  does", "yoink this pattern from", "look at how repo Z handles retries", "adapt their approach", "what can we learn
+  from Z's data model?", or gives a GitHub link and asks to learn from it, compare against it or apply its data
+  structures, architecture or invariants. Also use it when the user asks for a proven design from a named project
+  before building a feature. Not for how to call a library's API (use its docs), installing a dependency, forking or
+  vendoring a whole project, or reviewing a PR.
 ---
 
 # Yoink: learn the design, improve your own code
@@ -125,5 +126,5 @@ One pass, no load testing. Fix each finding or tell the user about it.
 
 ## 5. Report
 
-Lead with the verdict and what now works. Then the source repo and commit, its license, what you took, what you left
+Lead with the verdict and what now works. Then the source repo and commit, its license, what you applied, what you left
 out, the checks you ran with their results, and anything unverified. Keep it shorter than the brief.
