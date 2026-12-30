@@ -14,8 +14,13 @@ Aim for half a page for a one-module change and one page at most. Drop any secti
 ## The problem
 Theirs: <what forced this design>. Ours: <what we have today, with file:line>.
 
+## The data
+| | Theirs (`path:line`) | Ours (`path:line`) | Gap |
+|---|---|---|---|
+| <fields, states, constraints or owner of a write> | | | <what ours allows that theirs prevents, or "none"> |
+
 ## The pattern
-<Data structures and flow in our own words, 5 to 10 lines. No pasted code.>
+<The flow over that data in our own words, 5 to 10 lines. No pasted code.>
 
 ## Invariants
 | Must always be true | Evidence at the pinned commit | What breaks without it |

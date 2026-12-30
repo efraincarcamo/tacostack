@@ -1,19 +1,22 @@
 ---
 name: yoink
 description: >-
-  Study another open-source repo to learn how it solves a specific problem, then bring the pattern (not the code)
-  into this codebase through a short, cited brief. Use this whenever the user points at an outside repo or project as
+  Study another open-source repo to understand how it structures its data and solves a specific problem, then use
+  that to improve this codebase through a short, cited brief. It learns the design and never lifts the code. Use this whenever the user points at an outside repo or project as
   a reference: "how does X do this?", "build it like Y does", "steal/yoink this pattern from", "look at how repo Z
-  handles retries", "adapt their approach", or gives a GitHub link and asks to learn from it, compare against it or
+  handles retries", "adapt their approach", "what can we learn from Z's data model?", or gives a GitHub link and asks to learn from it, compare against it or
   borrow its data structures, architecture or invariants. Also use it when the user asks for a proven design from a
   named project before building a feature. Not for how to call a library's API (use its docs), installing a
   dependency, forking or vendoring a whole project, or reviewing a PR.
 ---
 
-# Yoink: take the pattern, leave the code
+# Yoink: learn the design, improve your own code
 
-Good open-source repos have already hit the edge cases you're about to hit. This skill finds how one of them solves
-a specific problem, decides whether that pattern fits here, and builds it only if it does.
+Imitation is the sincerest form of flattery, but the point here is understanding. Good open-source repos have already
+hit the edge cases you're about to hit, and most of what they learned lives in their data structures: what they
+store, which states they allow and what must always be true. This skill learns that context, holds it up against the
+user's own code, and improves that code where the comparison shows a real gap. Often the best result is a small fix to
+what they already have, not a new feature shaped like someone else's.
 
 Two things go wrong when agents do this freehand: the summary describes what the repo *probably* does, or what its
 docs say it does, and nobody can check it later. So every claim comes from code you opened, with a `file:line` at a
@@ -36,6 +39,7 @@ pinned commit.
 | They asked | Do | Stop after |
 |---|---|---|
 | How does X do this? | Steps 1 and 2, then answer in chat with citations and what it would mean for their code | The answer. No files, branches or commits |
+| What can we learn from X? | Steps 1 and 2, then answer in chat: how their data model compares with ours, the gaps that matter most first, and what to leave alone | The answer. No files, branches or commits |
 | Build it like X | All steps | Step 3, for their OK, unless they said not to wait |
 
 Match the effort to the change. One function in one module needs a half-page brief and one reading pass. Something
@@ -43,8 +47,9 @@ that crosses modules or changes stored data earns the full page.
 
 ## 1. Frame the question
 
-Read the user's own code first: what exists, its constraints (language, scale, storage, deploy) and what is actually
-hurting. Then write one narrow question, such as "how does `<repo>` stop two workers taking the same job?".
+Read the user's own code first: the data structures involved (fields, states, who writes them, what must stay true),
+its constraints (language, scale, storage, deploy) and what is actually hurting. Without this there is nothing to
+compare against. Then write one narrow question, such as "how does `<repo>` stop two workers taking the same job?".
 
 If they only gave a repo, work the problem out from the code and conversation, and ask only if you can't. If they
 only gave a problem, suggest two or three repos with a reason for each and let them pick.
@@ -70,11 +75,13 @@ theirs. Give it the clone's path, the one question, our constraints, the ground 
 `references/brief-template.md`, and tell it to return the brief and nothing else.
 
 **How to read:**
-1. `git grep` to the function that does the work. If DeepWiki's MCP server is connected, it can point to the right
+1. Start with the data: the schema, migrations or types behind the question. Note the fields, the allowed states, the
+   constraints and indexes, and why each exists. The code makes sense once you know what it protects.
+2. `git grep` to the function that does the work. If DeepWiki's MCP server is connected, it can point to the right
    folder, but its answers are AI-written: directions, never evidence.
-2. Read that function whole, then its callers and its tests. Tests state invariants most plainly. Skip compressed or
+3. Read that function whole, then its callers and its tests. Tests state invariants most plainly. Skip compressed or
    signature-only dumps (such as `repomix --compress`), which drop the bodies the answer lives in.
-3. Look for scars: comments that say why, and regression tests. Dig through history only if the code leaves the
+4. Look for scars: comments that say why, and regression tests. Dig through history only if the code leaves the
    question open.
 
 Stop when the question is answered. Other interesting parts of the repo aren't this task.
@@ -85,7 +92,8 @@ Save it to `docs/patterns/<topic>.md`, or wherever this repo keeps design docs, 
 `references/brief-template.md`. End with a verdict:
 
 - **Adopt**: the problem and constraints match.
-- **Adapt**: the core idea fits, and the brief says what changes.
+- **Adapt**: the core idea fits, and the brief says what changes. Prefer improving a structure the user already has
+  over adding a parallel one.
 - **Skip**: it solves a problem this codebase doesn't have, or costs more than it saves. A skip is a good result, so
   say it plainly and suggest the simpler thing.
 

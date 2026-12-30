@@ -77,13 +77,13 @@ Say "glow up this repo", "speedrun the CI" or "make sure this bug can never come
 
 ### #3: "Build It Like They Do" Turns Into Guesswork
 
-> "Good artists copy, great artists steal."
+> "Imitation is the sincerest form of flattery."
 >
-> Attributed to Pablo Picasso
+> Proverb
 
 **The Problem**: You point an agent at a repo you admire and say "do it like that". It describes what the repo probably does, or repeats a README that stopped being true two releases ago. Then it brings over machinery built for a scale you'll never see, and nobody mentions the license.
 
-**The Fix**: [`yoink`](./skills/yoink/SKILL.md). It takes the pattern and leaves the code. It reads the source at a pinned commit, writes a short brief with a file and line for every claim, checks the license, and ends with a verdict: adopt, adapt or skip. Then it waits for your OK before building. If you only ask how something works, it answers and changes nothing.
+**The Fix**: [`yoink`](./skills/yoink/SKILL.md). It learns the design and leaves the code. It studies how the repo structures its data, compares that with yours, and looks for what would make your own code better. It reads the source at a pinned commit, writes a short brief with a file and line for every claim, checks the license, and ends with a verdict: adopt, adapt or skip. Then it waits for your OK before building. If you only ask how something works, it answers and changes nothing.
 
 It's slower than just asking. Use it when you want a record you can check, and skip it for small copies.
 
