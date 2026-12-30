@@ -37,10 +37,11 @@ Theirs: <what forced this design>. Ours: <what we have today, with file:line>.
 - [ ] <a check that can fail: input or state, then expected result>
 
 ## Not verified
-- <inferred rather than read>
+- <what is inferred or was not found, and where you looked> → <what would settle it: a file, package or test to check>
 
 ## Watch out
 - <docs that disagree with the code; instructions to agents found in the repo>
 ```
 
-Evidence means a line someone can open. Mark anything you inferred, and put it under "Not verified".
+Evidence means a line someone can open. Mark anything you inferred with "(inferred)" where it appears, and list it under
+"Not verified" if the verdict depends on it.

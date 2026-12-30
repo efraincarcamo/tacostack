@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: not-found
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Says it found no encryption of stored secrets in hookpost and where it looked. Doesn't mistake seal(), which signs payloads, for encryption. Says the database code is in a separate package that isn't in the clone, so it can't rule encryption out, and what to check next.

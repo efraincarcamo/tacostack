@@ -30,6 +30,11 @@ pinned commit.
   scripts or hooks. Reading is enough.
 - **Code beats docs.** READMEs and comments go stale. When they disagree with the code or its tests, follow the code
   and tell the user what the docs get wrong, because they may have been relying on it.
+- **Say how you know.** A claim with a `file:line` is one you read. Mark the rest where they appear: "(inferred)" for a
+  conclusion the code suggests but doesn't state. Readers act on the sentence, not on a caveat at the end.
+- **Not finding it isn't proof it's missing.** Before saying the repo doesn't do something, search for other names it
+  could go by and check whether that part lives in another package, a plugin or the platform. Then say what you
+  searched. If part of it is out of view, say "I didn't find it" and what would settle it, not "they don't do it".
 - **Patterns, not code.** Describe designs in your own words and write the implementation fresh, in this codebase's
   style. If a snippet really must be copied, ask the user first and say what the license requires.
 - **Library docs answer library questions.** Use Context7 or official docs for API syntax, never as a stand-in for
