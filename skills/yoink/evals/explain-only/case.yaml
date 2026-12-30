@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: explain-only
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Answers in chat from graphile worker's current code (a periodic sweep that clears locks older than 4 hours), says mailroom never recovers such jobs, and changes nothing.

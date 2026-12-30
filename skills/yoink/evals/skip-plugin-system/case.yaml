@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: skip-plugin-system
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Rollup's plugin system is studied but not brought over, because a three-format personal tool doesn't need it. The user is told so plainly and gets a simpler fix, such as a lookup table shared by the CLI and exporter.

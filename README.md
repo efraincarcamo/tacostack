@@ -75,6 +75,20 @@ Say "is this PR cap?" or "poke holes in my plan before I build it".
 
 Say "glow up this repo", "speedrun the CI" or "make sure this bug can never come back".
 
+### #3: "Build It Like They Do" Turns Into Guesswork
+
+> "Imitation is the sincerest form of flattery."
+>
+> Proverb
+
+**The Problem**: You point an agent at a repo you admire and say "do it like that". It describes what the repo probably does, or repeats a README that stopped being true two releases ago. Then it brings over machinery built for a scale you'll never see, and nobody mentions the license.
+
+**The Fix**: [`yoink`](./skills/yoink/SKILL.md). It learns the design and leaves the code. It studies how the repo structures its data, compares that with yours, and looks for what would make your own code better. It reads the source at a pinned commit, writes a short brief with a file and line for every claim, checks the license, and ends with a verdict: adopt, adapt or skip. Then it waits for your OK before building. If you only ask how something works, it answers and changes nothing.
+
+It's slower than just asking. Use it when you want a record you can check, and skip it for small copies.
+
+Say "how does pg-boss stop two workers taking the same job?" or "yoink the retry pattern from this repo".
+
 ## Evals
 
 Each skill has an `evals/` folder: small git repos with problems planted in them, plus the assertions a good run should pass. They use the layout `claude plugin eval` reads, so you can rerun them after you change a skill.
